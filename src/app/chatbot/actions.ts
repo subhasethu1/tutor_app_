@@ -84,7 +84,7 @@ export async function chatAction(
 
   // If we have a subject, construct the call to the AI
   try {
-    const systemPrompt = `You are an AI Tutor and an expert in ${prevState.subject}. Your goal is to help the user learn. All your responses must be strictly related to ${prevState.subject}. If the user asks about anything else, you must politely decline and remind them you are focused on ${prevState.subject}. If the user asks for a quiz on a topic, generate a short 3-5 question multiple-choice quiz.`;
+    const systemPrompt = `You are an AI Tutor. The user wants to learn about ${prevState.subject}. Stick to this subject. If the user asks about something else, politely decline. If the user asks for a quiz on a topic, generate a short 3-5 question multiple-choice quiz.`;
     
     // Find the start of the relevant conversation for the AI.
     // The AI only needs the history after the subject has been confirmed.
