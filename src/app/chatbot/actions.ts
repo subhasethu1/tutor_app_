@@ -46,23 +46,15 @@ export async function chatAction(
 
   const newMessages = [...prevState.messages, userMessage];
 
-  // Handle subject selection and stop commands
+  // Handle subject selection
   if (!prevState.subject) {
-    // The user's message IS the new subject
     const botResponse: ChatMessage = {
         role: 'model',
         content: `Great! I'll help you with ${userMessageContent}. What would you like to know?`
     };
-    // The first message from the bot now asks for the subject. We also need to add it to the history.
-    const initialBotMessage: ChatMessage = {
-        role: 'model',
-        content: SUBJECT_PROMPT
-    };
-    
-    // If the history is empty, it's a new chat, so ask for a subject.
     if(prevState.messages.length === 0) {
         return {
-            messages: [initialBotMessage],
+            messages: [ { role: 'model', content: SUBJECT_PROMPT } ],
             subject: null
         }
     }
@@ -74,7 +66,6 @@ export async function chatAction(
   }
 
   if (STOP_COMMANDS.test(userMessageContent.trim())) {
-      // User wants to change subject
       const botResponse: ChatMessage = {
         role: 'model',
         content: SUBJECT_PROMPT,
@@ -90,17 +81,19 @@ export async function chatAction(
   try {
     const systemPrompt = `You are an AI Tutor and an expert in ${prevState.subject}. Your goal is to help the user learn. All your responses must be strictly related to ${prevState.subject}. If the user asks about anything else, you must politely decline and remind them you are focused on ${prevState.subject}. If the user asks for a quiz on a topic, generate a short 3-5 question multiple-choice quiz.`;
     
-    // Start the history with the system prompt, then add previous messages.
+    // Construct the full history for the AI, including the system prompt and the latest user message.
     const historyForAi: AIMessage[] = [
         { role: 'system', content: [{ text: systemPrompt }] },
+        // Map all previous messages from the state
         ...prevState.messages.map((msg) => ({
             role: msg.role,
             content: [{ text: msg.content }],
-        }))
+        })),
+        // Add the current user message to the end of the history
+        { role: 'user', content: [{ text: userMessageContent }] }
     ];
 
     const result = await tutorChat({
-      message: userMessageContent,
       history: historyForAi,
     });
 
@@ -108,16 +101,10 @@ export async function chatAction(
       role: 'model',
       content: result.response,
     };
-    
-    let newSubject = prevState.subject;
-    if (result.response.trim().includes(SUBJECT_PROMPT)) {
-        newSubject = null;
-    }
-
 
     return {
       messages: [...newMessages, botResponse],
-      subject: newSubject, 
+      subject: prevState.subject,
     };
 
   } catch (error) {

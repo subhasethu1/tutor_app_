@@ -11,14 +11,13 @@ import {ai} from '@/ai/genkit';
 import {type Message} from 'genkit/generate';
 import {z} from 'zod';
 
-// This input now only cares about the conversation history and the new message.
-// The system prompt will be added by the calling action.
+// This input now only cares about the conversation history.
+// The system prompt and latest user message will be added by the calling action.
 const TutorChatInputSchema = z.object({
   history: z.array(z.object({
     role: z.enum(['user', 'model', 'system']),
     content: z.array(z.object({ text: z.string() })),
   })),
-  message: z.string(),
 });
 export type TutorChatInput = z.infer<typeof TutorChatInputSchema>;
 
@@ -37,19 +36,13 @@ const tutorChatFlow = ai.defineFlow(
     outputSchema: z.object({ response: z.string() }),
   },
   async (input) => {
-    const { history, message } = input;
-    
-    // Construct the messages array for the AI.
-    // The history is expected to already contain the system prompt from the action.
-    const messages: Message[] = [
-        ...(history as Message[]),
-        { role: 'user', content: [{ text: message }] },
-    ];
-    
+    const { history } = input;
+
     // Call the AI model directly with the constructed messages.
+    // The history is expected to be fully formed by the action.
     const response = await ai.generate({
         model: ai.model,
-        messages: messages,
+        messages: history as Message[],
     });
     
     return {
