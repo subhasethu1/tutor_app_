@@ -6,9 +6,15 @@ import { Button } from './ui/button';
 import { useUser } from '@/firebase';
 import UserNav from './user-nav';
 import { Skeleton } from './ui/skeleton';
+import { useState, useEffect } from 'react';
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -36,7 +42,7 @@ export default function Header() {
           </Link>
         </nav>
         <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
-          {isUserLoading ? (
+          {(!hasMounted || isUserLoading) ? (
             <Skeleton className="h-8 w-20" />
           ) : user ? (
             <UserNav user={user} />
