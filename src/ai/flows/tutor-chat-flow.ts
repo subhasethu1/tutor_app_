@@ -38,11 +38,16 @@ const tutorChatFlow = ai.defineFlow(
   async (input) => {
     const { history } = input;
 
-    // Call the AI model directly with the constructed messages.
-    // The history is expected to be fully formed by the action.
+    // Separate the system prompt from the rest of the history.
+    // The Gemini API prefers the system prompt to be passed in a separate parameter.
+    const systemPrompt = history.find(h => h.role === 'system')?.content[0]?.text;
+    const messages = history.filter(h => h.role !== 'system');
+
+    // Call the AI model with the separated system prompt and message history.
     const response = await ai.generate({
         model: ai.model,
-        messages: history as Message[],
+        system: systemPrompt,
+        messages: messages as Message[],
     });
     
     return {
