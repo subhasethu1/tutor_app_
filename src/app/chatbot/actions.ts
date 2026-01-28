@@ -62,7 +62,7 @@ export async function chatAction(
     }
     
     // If the bot asks for a subject again, it means we've reset.
-    if (result.response.trim() === SUBJECT_PROMPT) {
+    if (result.response.trim().includes(SUBJECT_PROMPT)) {
         newSubject = null;
     }
 
