@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react';
 import { summarizeSessionAction } from '@/app/summarize-session/actions';
 import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
@@ -14,6 +14,7 @@ const initialState = {
   summary: '',
   actionItems: '',
   message: '',
+  errors: undefined,
 };
 
 function SubmitButton() {
@@ -37,7 +38,7 @@ function SubmitButton() {
 }
 
 export default function SummarizeSessionForm() {
-  const [state, formAction] = useFormState(summarizeSessionAction, initialState);
+  const [state, formAction] = useActionState(summarizeSessionAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
