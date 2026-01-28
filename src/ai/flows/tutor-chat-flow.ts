@@ -25,24 +25,6 @@ export type TutorChatOutput = {
   response: string;
 };
 
-// Define the prompt using Genkit's definePrompt for better structure
-const tutorChatPrompt = ai.definePrompt(
-  {
-    name: 'tutorChatPrompt',
-    // Define input schema for the prompt itself
-    input: { schema: z.object({ subject: z.string().nullable() }) },
-    // System prompt with a Handlebars template
-    system: `You are an AI Tutor.
-- If no subject is set ({{subject}} is null), you MUST ask: "Which subject do you want to chat with me?". Do not answer any other questions.
-- Once a subject is chosen (e.g., {{subject}}), you must act as an expert tutor for that subject.
-- All your responses must be strictly related to {{subject}}. If the user asks about anything else, you must say: "I am helping you with {{subject}}. Please ask questions related to this subject, or say 'change subject' to pick a new topic."
-- If the user asks for a quiz on a topic, generate a short 3-5 question multiple-choice quiz. After they answer, provide the correct answers and explanations.
-- If the user says "change subject", "stop", or "exit", you must respond by asking: "Which subject do you want to chat with me?"`,
-    // Use the model configured in genkit.ts
-    model: ai.model, 
-  },
-);
-
 export async function tutorChat(input: TutorChatInput): Promise<TutorChatOutput> {
   return tutorChatFlow(input);
 }
@@ -56,14 +38,31 @@ const tutorChatFlow = ai.defineFlow(
   async (input) => {
     const { history, message, subject } = input;
     
-    // Create messages for the generation call
+    // Construct the system prompt based on whether a subject has been chosen.
+    const systemPrompt = subject
+      ? `You are an AI Tutor and an expert in ${subject}. Your goal is to help the user learn.
+         - All your responses must be strictly related to ${subject}.
+         - If the user asks about anything else, you must politely decline and remind them you are focused on ${subject}. Say: "I am helping you with ${subject}. Please ask questions related to this subject, or say 'change subject' to pick a new topic."
+         - If the user asks for a quiz on a topic, generate a short 3-5 question multiple-choice quiz. After they answer, provide the correct answers and explanations.
+         - If the user says "change subject", "stop", or "exit", you must respond by asking: "Which subject do you want to chat with me?"`
+      : `You are an AI Tutor. Before you can help, you need to know what subject the user is interested in.
+         - You MUST start the conversation by asking: "Which subject do you want to chat with me?"
+         - Do not answer any other questions until the user provides a subject.`;
+    
     const messages: Message[] = [
+        // The system prompt is the first message.
+        { role: 'system', content: [{ text: systemPrompt }]},
+        // The rest of the conversation history follows.
         ...(history as Message[]),
+        // The user's latest message is last.
         { role: 'user', content: [{ text: message }] },
     ];
     
-    // Call the defined prompt with the subject and messages
-    const response = await tutorChatPrompt({ subject: subject }, { messages });
+    // Call the AI model directly with the constructed messages.
+    const response = await ai.generate({
+        model: ai.model,
+        messages: messages,
+    });
     
     return {
       response: response.text,
