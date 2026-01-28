@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A student and a tutor working together at a desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1630406144797-821be1f35d75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwdHV0b3J8ZW58MHx8fHwxNzY5NTkxMjQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student tutor"
+    },
+    {
+      "id": "tutor-1-profile",
+      "description": "Profile picture of Jane Doe",
+      "imageUrl": "https://images.unsplash.com/photo-1615538785945-6625ccdb4b25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHRlYWNoZXJ8ZW58MHx8fHwxNzY5NTA2MjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman teacher"
+    },
+    {
+      "id": "tutor-1-gallery-1",
+      "description": "Jane Doe teaching in a classroom.",
+      "imageUrl": "https://images.unsplash.com/photo-1738618139780-dc7478cf72f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbGFzc3Jvb20lMjB0ZWFjaGluZ3xlbnwwfHx8fDE3Njk1OTEyNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "classroom teaching"
+    },
+    {
+      "id": "tutor-1-gallery-2",
+      "description": "Jane Doe tutoring one-on-one.",
+      "imageUrl": "https://images.unsplash.com/photo-1758525860435-502240649c59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0dXRvcmluZyUyMHNlc3Npb258ZW58MHx8fHwxNzY5NTkxMjQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tutoring session"
+    },
+    {
+      "id": "tutor-2-profile",
+      "description": "Profile picture of John Smith",
+      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2OTUwMTUwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man smiling"
+    },
+    {
+      "id": "tutor-2-gallery-1",
+      "description": "John Smith using a whiteboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1758685849011-b3efeb6e1122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3aGl0ZWJvYXJkJTIwZXhwbGFuYXRpb258ZW58MHx8fHwxNzY5NTkxMjQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "whiteboard explanation"
+    },
+    {
+      "id": "tutor-2-gallery-2",
+      "description": "John Smith working on a laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBsYXB0b3B8ZW58MHx8fHwxNzY5NTgyNDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man laptop"
+    },
+    {
+      "id": "tutor-3-profile",
+      "description": "Profile picture of Emily White",
+      "imageUrl": "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2OTUxMzQyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "tutor-3-gallery-1",
+      "description": "Emily White in a library.",
+      "imageUrl": "https://images.unsplash.com/photo-1600178628517-798aa30517fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGxpYnJhcnl8ZW58MHx8fHwxNzY5NTAwMzAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman library"
+    },
+    {
+      "id": "tutor-3-gallery-2",
+      "description": "Emily White reading a book.",
+      "imageUrl": "https://images.unsplash.com/photo-1553729784-e91953dec042?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZWFkaW5nJTIwYm9va3xlbnwwfHx8fDE3Njk1MTE4MTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "reading book"
+    },
+    {
+      "id": "tutor-4-profile",
+      "description": "Profile picture of Michael Brown",
+      "imageUrl": "https://images.unsplash.com/photo-1618077360395-f3068be8e001?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjBnbGFzc2VzfGVufDB8fHx8MTc2OTQ5Mjg2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man glasses"
+    },
+    {
+      "id": "tutor-4-gallery-1",
+      "description": "Michael Brown conducting an online class.",
+      "imageUrl": "https://images.unsplash.com/photo-1616531770192-6eaea74c2456?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvbmxpbmUlMjBjbGFzc3xlbnwwfHx8fDE3Njk1OTEyNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "online class"
+    },
+    {
+      "id": "tutor-4-gallery-2",
+      "description": "Michael Brown explaining a concept.",
+      "imageUrl": "https://images.unsplash.com/photo-1559223607-b0f2c487d937?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBzcGVha2luZ3xlbnwwfHx8fDE3Njk0ODUyOTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man speaking"
+    }
+  ]
 }
