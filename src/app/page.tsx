@@ -10,7 +10,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="w-full bg-card">
+      <section className="w-full">
         <div className="container px-4 md:px-6">
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-16 items-center min-h-[calc(100vh-4rem)] lg:min-h-[600px]">
             <div className="flex flex-col justify-center space-y-4">
@@ -22,7 +22,7 @@ export default function Home() {
                 qualified educators tailored to your learning style.
               </p>
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <Button asChild size="lg">
                   <Link href="#find-tutor">Find Your Tutor</Link>
                 </Button>
               </div>
@@ -41,7 +41,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="find-tutor" className="w-full py-12 md:py-24 lg:py-32">
+      <section id="find-tutor" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">

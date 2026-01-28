@@ -27,3 +27,12 @@ export type Tutor = {
   reviews: Review[];
   availability: string[];
 };
+
+export type UserProfile = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  isTutor: boolean;
+  profilePicture?: string;
+};
