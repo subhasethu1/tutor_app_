@@ -25,16 +25,23 @@ export type TutorChatOutput = {
   response: string;
 };
 
-const systemPrompt = `You are an AI Tutor. Your main goal is to help users learn about one subject at a time.
+// Define the prompt using Genkit's definePrompt for better structure
+const tutorChatPrompt = ai.definePrompt(
+  {
+    name: 'tutorChatPrompt',
+    // Define input schema for the prompt itself
+    input: { schema: z.object({ subject: z.string().nullable() }) },
+    // System prompt with a Handlebars template
+    system: `You are an AI Tutor. Your main goal is to help users learn about one subject at a time.
 
 **Your Behavior:**
 
 1.  **Greeting and Subject Selection:**
-    - At the start of a new conversation, your very first message MUST be: "Which subject do you want to chat with me?"
+    - If no subject is selected, your very first message MUST be: "Which subject do you want to chat with me?"
     - You must wait for the user to provide a subject before you answer any questions or start tutoring.
 
 2.  **Subject-Locked Tutoring:**
-    - Once a subject is chosen, you will become an expert in that subject.
+    - Once a subject is chosen ({{subject}}), you will become an expert in that subject.
     - Your entire conversation must stay focused on the selected subject: {{subject}}.
     - You should be an interactive tutor. Ask clarifying questions to check the user's understanding and guide them through topics.
 
@@ -50,7 +57,11 @@ const systemPrompt = `You are an AI Tutor. Your main goal is to help users learn
 
 5.  **Changing or Ending the Subject:**
     - If the user says "stop", "end", "exit", or "change subject", you must end the current topic.
-    - Then, you must go back to step 1 and ask: "Which subject do you want to chat with me?"`;
+    - Then, you must go back to step 1 and ask: "Which subject do you want to chat with me?"`,
+    // Use the model configured in genkit.ts
+    model: ai.model, 
+  },
+);
 
 export async function tutorChat(input: TutorChatInput): Promise<TutorChatOutput> {
   return tutorChatFlow(input);
@@ -64,19 +75,15 @@ const tutorChatFlow = ai.defineFlow(
   },
   async (input) => {
     const { history, message, subject } = input;
-
-    // Use a regex to replace all instances of {{subject}}
-    const populatedSystemPrompt = systemPrompt.replace(/\{\{subject\}\}/g, subject || 'the selected subject');
-
+    
+    // Create messages for the generation call
     const messages: Message[] = [
-        { role: 'system', content: [{ text: populatedSystemPrompt }] },
         ...(history as Message[]),
         { role: 'user', content: [{ text: message }] },
     ];
     
-    const response = await ai.generate({
-      messages: messages,
-    });
+    // Call the defined prompt with the subject and messages
+    const response = await tutorChatPrompt({ subject: subject }, { messages });
     
     return {
       response: response.text,
