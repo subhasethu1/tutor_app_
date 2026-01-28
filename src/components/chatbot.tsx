@@ -101,13 +101,13 @@ export default function Chatbot() {
   }, []);
 
   useEffect(() => {
-    if (hasMounted && scrollViewportRef.current) {
+    if (scrollViewportRef.current) {
       scrollViewportRef.current.scrollTo({
         top: scrollViewportRef.current.scrollHeight,
         behavior: 'smooth',
       });
     }
-  }, [state.messages, hasMounted]);
+  }, [state.messages]);
 
   if (!hasMounted) {
     return <ChatbotSkeleton />;
