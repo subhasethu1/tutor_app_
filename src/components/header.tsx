@@ -40,6 +40,12 @@ export default function Header() {
           >
             Summarize Session
           </Link>
+          <Link
+            href="/chatbot"
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            AI Tutor
+          </Link>
         </nav>
         <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
           {(!hasMounted || isUserLoading) ? (
