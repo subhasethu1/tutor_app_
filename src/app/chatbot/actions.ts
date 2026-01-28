@@ -26,6 +26,7 @@ const schema = z.object({
 
 const SUBJECT_PROMPT = 'Which subject do you want to chat with me?';
 const STOP_COMMANDS = /^(stop|end|exit|change subject)$/i;
+const SUBJECT_CONFIRMATION_START = "Great! I'll help you with";
 
 export async function chatAction(
   prevState: ChatState,
@@ -48,10 +49,7 @@ export async function chatAction(
 
   // Handle subject selection
   if (!prevState.subject) {
-    const botResponse: ChatMessage = {
-        role: 'model',
-        content: `Great! I'll help you with ${userMessageContent}. What would you like to know?`
-    };
+    // If this is the very first message, just show the prompt.
     if(prevState.messages.length === 0) {
         return {
             messages: [ { role: 'model', content: SUBJECT_PROMPT } ],
@@ -59,12 +57,19 @@ export async function chatAction(
         }
     }
     
+    // Otherwise, this is the user providing a subject.
+    const botResponse: ChatMessage = {
+        role: 'model',
+        content: `${SUBJECT_CONFIRMATION_START} ${userMessageContent}. What would you like to know?`
+    };
+    
     return {
         messages: [...newMessages, botResponse],
         subject: userMessageContent,
     };
   }
 
+  // Handle conversation reset
   if (STOP_COMMANDS.test(userMessageContent.trim())) {
       const botResponse: ChatMessage = {
         role: 'model',
@@ -81,15 +86,25 @@ export async function chatAction(
   try {
     const systemPrompt = `You are an AI Tutor and an expert in ${prevState.subject}. Your goal is to help the user learn. All your responses must be strictly related to ${prevState.subject}. If the user asks about anything else, you must politely decline and remind them you are focused on ${prevState.subject}. If the user asks for a quiz on a topic, generate a short 3-5 question multiple-choice quiz.`;
     
-    // Construct the full history for the AI, including the system prompt and the latest user message.
+    // Find the start of the relevant conversation for the AI.
+    // The AI only needs the history after the subject has been confirmed.
+    const conversationStartIndex = prevState.messages.findIndex(
+      (msg) => msg.role === 'model' && msg.content.startsWith(SUBJECT_CONFIRMATION_START)
+    );
+
+    // Filter to get only the messages that are part of the actual Q&A.
+    const relevantHistory = conversationStartIndex > -1 
+      ? prevState.messages.slice(conversationStartIndex + 1)
+      : [];
+
     const historyForAi: AIMessage[] = [
         { role: 'system', content: [{ text: systemPrompt }] },
-        // Map all previous messages from the state
-        ...prevState.messages.map((msg) => ({
+        // Map only the relevant part of the history
+        ...relevantHistory.map((msg) => ({
             role: msg.role,
             content: [{ text: msg.content }],
         })),
-        // Add the current user message to the end of the history
+        // Add the current user message
         { role: 'user', content: [{ text: userMessageContent }] }
     ];
 
